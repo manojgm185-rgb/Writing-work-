@@ -1,130 +1,234 @@
 <!DOCTYPE html>
-<html lang="hi">
+<html>
 <head>
-<meta charset="UTF-8">
-<title>Project Registration</title>
+<title>Nitya Book Publication</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
+
 <style>
-    body{font-family:Arial;background:#f7f7f7;padding:15px;}
-    .box{background:#fff;padding:20px;border-radius:10px;margin-bottom:20px;
-         box-shadow:0 0 8px rgba(0,0,0,0.1);}
-    input,select,button,textarea{
-        width:100%;padding:12px;margin-top:8px;border-radius:8px;
-        border:1px solid #ccc;font-size:16px;
-    }
-    button{background:#2196F3;color:#fff;border:none;font-size:18px;}
-    .admin-panel{display:none;}
-    img{max-width:100%;}
+body{
+    margin:0;
+    font-family:'Segoe UI',sans-serif;
+    background:#F5f7fa;
+}
+
+/* NAVBAR */
+.nav{
+    background:linear-gradient(45deg,#56ccf2,#00c6ff);
+    color:white;
+    padding:15px;
+    text-align:center;
+    font-size:22px;
+    font-weight:bold;
+}
+
+/* SECTION */
+.section{display:none;padding:20px}
+
+/* CARD */
+.card{
+    background:white;
+    padding:20px;
+    margin:15px 0;
+    border-radius:15px;
+    box-shadow:0 10px 25px rgba(0,0,0,0.1);
+    transition:0.3s;
+    cursor:pointer;
+}
+.card:hover{transform:translateY(-5px)}
+.selected{border:2px solid #197
+}
+
+/* BUTTON */
+.btn{
+    width:100%;
+    padding:13px;
+    background:linear-gradient(45deg,#2193B0,#6dd5ed);
+    color:white;
+    border:none;
+    border-radius:8px;
+    margin-top:10px;
+    font-weight:bold;
+}
+
+/* INPUT */
+input{
+    width:100%;
+    padding:12px;
+    margin:8px 0;
+    border-radius:6px;
+    border:1px solid #40E0D0;
+}
+
+/* IMAGE */
+img{
+    width:180px;
+    margin:10px;
+    border-radius:10px;
+}
+
+/* FOOTER */
+.footer{
+    text-align:center;
+    padding:10px;
+    background:#ffffff;
+    margin-top:20px;
+}
 </style>
 </head>
 
 <body>
 
-<!---------------------- HEADER -------------------------->
-<h2 style="text-align:center;">Project Registration Portal</h2>
-<p style="text-align:center;">Complete Process • Fast Salary • Secure System</p>
+<div class="nav">📚 Nitya Book Publication</div>
 
-<!---------------------- PROJECT SELECTION -------------------------->
-<div class="box">
-    <h3>1️⃣ Project Plan Select करें</h3>
+<!-- HOME -->
+<div id="home" class="section" style="display:block">
+<h2>Handwriting Work From Home</h2>
 
-    <label>Project Plan:</label>
-    <select id="plan">
-        <option value="750">Project Plan 1 — ₹750 Registration</option>
-        <option value="1199">Project Plan 2 — ₹1199 Registration</option>
-    </select>
+<div class="card" onclick="selectPlan('Project 1 - ₹499',499)">
+<h3>Project 1</h3>
+<p>50 Pages • ₹25,000</p>
 </div>
 
-
-<!---------------------- ADDRESS FORM -------------------------->
-<div class="box">
-    <h3>2️⃣ अपना Address Fill करें</h3>
-
-    <input type="text" id="name" placeholder="पूरा नाम">
-    <textarea id="address" placeholder="पूरा पता"></textarea>
-    <input type="text" id="mobile" placeholder="मोबाइल नंबर">
+<div class="card" onclick="selectPlan('Project 2 - ₹899',899)">
+<h3>Project 2</h3>
+<p>90 Pages • ₹30,000</p>
 </div>
 
-
-<!---------------------- PAYMENT BOX -------------------------->
-<div class="box">
-    <h3>3️⃣ Payment करें (UPI / किसी भी App से)</h3>
-
-    <p>नीचे दिए गए QR पर Payment करें:</p>
-
-    <!-- ADMIN द्वारा बदला जाने वाला QR -->
-    <img id="mainQR" src="YOUR_QR_IMAGE_URL_HERE" alt="QR Code">
-
-    <p><b>UPI ID:</b> manojgomladu143@fam</p>
-
-    <p>💬 Payment Successful होने के बाद:</p>
-    <ul>
-        <li>UTR Number डालें</li>
-        <li>Screenshot Upload करें</li>
-        <li>Submit पर क्लिक करें</li>
-    </ul>
-
-    <input type="text" id="utr" placeholder="UTR Number दर्ज करें">
-    <input type="file" id="ss">
-
-    <button onclick="paymentSuccess()">Submit Payment</button>
+<div class="card" onclick="selectPlan('Project 3 - ₹1199',1199)">
+<h3>Project 3</h3>
+<p>120 Pages • ₹35,000</p>
 </div>
 
-
-<!---------------------- SUCCESS MESSAGE -------------------------->
-<div class="box" id="successBox" style="display:none; background:#e7ffe7;">
-    <h3>✅ Payment Successful</h3>
-    <p>आपका भुगतान सफल हो चुका है।</p>
-    <p>कृपया 10 से 20 मिनट प्रतीक्षा कीजिए।</p>
-    <p>हमारी टीम WhatsApp नंबर <b>7976181104</b> पर आपसे संपर्क करेगी।</p>
+<button class="btn" onclick="goToForm()">Continue</button>
+<button class="btn" onclick="show('adminLogin')">Admin Login</button>
 </div>
 
+<!-- FORM -->
+<div id="form" class="section">
+<h2 id="planText"></h2>
 
-<!---------------------- ADMIN LOGIN -------------------------->
-<div class="box">
-    <h3>🔐 Admin Login</h3>
-    <input type="password" id="adminPass" placeholder="Admin Password दर्ज करें">
-    <button onclick="adminLogin()">Login</button>
+<input id="name" placeholder="Full Name">
+<input id="mobile" placeholder="Mobile Number">
+<input id="address" placeholder="Full Address">
+<input id="state" placeholder="State">
+<input id="pin" placeholder="Pin Code">
+
+<button class="btn" onclick="submitForm()">Submit</button>
 </div>
 
-<!---------------------- ADMIN PANEL -------------------------->
-<div class="box admin-panel" id="adminPanel">
-    <h3>🛠 Admin Panel (QR बदलें)</h3>
+<!-- PAYMENT -->
+<div id="payment" class="section">
+<h2>💳 Payment</h2>
 
-    <input type="text" id="newQR" placeholder="नया QR Image URL डालें">
-    <button onclick="changeQR()">Update QR Code</button>
+<p id="planPay"></p>
+
+<img id="qrimg" src="qr.png">
+
+<button class="btn" onclick="payNow()">Pay via UPI</button>
+<button class="btn" onclick="done()">I Have Paid</button>
 </div>
 
+<!-- ADMIN LOGIN -->
+<div id="adminLogin" class="section">
+<h2>🔐 Admin Login</h2>
+<input type="password" id="adminPass" placeholder="Enter Password">
+<button class="btn" onclick="loginAdmin()">Login</button>
+</div>
+
+<!-- ADMIN PANEL -->
+<div id="admin" class="section">
+<h2>⚙️ Admin Panel</h2>
+
+<input id="newqr" placeholder="Enter New QR Image Link">
+<button class="btn" onclick="updateQR()">Update QR</button>
+
+<button class="btn" onclick="logout()">Logout</button>
+</div>
+
+<div class="footer">© 2026 Nitya Book Publication</div>
 
 <script>
 
-function paymentSuccess(){
-    document.getElementById("successBox").style.display="block";
-    window.scrollTo(0,document.body.scrollHeight);
+let selectedPlan="";
+let amount=0;
+const ADMIN_PASSWORD="12345";
+
+/* SELECT PLAN */
+function selectPlan(plan,amt){
+selectedPlan=plan;
+amount=amt;
+
+document.querySelectorAll(".card").forEach(c=>c.classList.remove("selected"));
+event.currentTarget.classList.add("selected");
 }
 
-
-function adminLogin(){
-    let pass = document.getElementById("adminPass").value;
-
-    if(pass === "admin123"){     // ← آپ چاہیں تو اپنا پاس ورڈ بدل سکتے ہیں
-        document.getElementById("adminPanel").style.display="block";
-        alert("Admin Login Successful");
-    } else {
-        alert("गलत Password");
-    }
+/* FORM */
+function goToForm(){
+if(selectedPlan==""){alert("Select Plan");return;}
+show("form");
+planText.innerText=selectedPlan;
 }
 
-function changeQR(){
-    let newQR = document.getElementById("newQR").value;
+/* SUBMIT */
+function submitForm(){
+if(name.value==""||mobile.value==""||address.value==""||state.value==""||pin.value==""){
+alert("Fill all details");return;
+}
 
-    if(newQR.length < 5){
-        alert("सही QR URL डालें");
-        return;
-    }
+show("payment");
+planPay.innerText=selectedPlan;
 
-    document.getElementById("mainQR").src = newQR;
-    alert("QR Successfully Updated!");
+let qr=localStorage.getItem("qrimg");
+if(qr) qrimg.src=qr;
+}
+
+/* UPI PAY */
+function payNow(){
+let upi=`upi://pay?pa=yourupi@upi&pn=NityaBook&am=${amount}&cu=INR`;
+window.location.href=upi;
+}
+
+/* WHATSAPP */
+function done(){
+let msg=`New User:
+Plan: ${selectedPlan}
+Name: ${name.value}
+Mobile: ${mobile.value}`;
+
+let url="https://wa.me/9785653171?text="+encodeURIComponent(msg);
+window.open(url,"_blank");
+}
+
+/* ADMIN LOGIN */
+function loginAdmin(){
+if(adminPass.value===ADMIN_PASSWORD){
+localStorage.setItem("admin","true");
+show("admin");
+}else{
+alert("Wrong Password");
+}
+}
+
+/* ADMIN CHECK */
+function show(id){
+if(id==="admin" && localStorage.getItem("admin")!=="true"){
+alert("Login First");
+return;
+}
+document.querySelectorAll(".section").forEach(s=>s.style.display="none");
+document.getElementById(id).style.display="block";
+}
+
+/* UPDATE QR */
+function updateQR(){
+localStorage.setItem("qrimg",newqr.value);
+alert("QR Updated");
+}
+
+/* LOGOUT */
+function logout(){
+localStorage.removeItem("admin");
+show("home");
 }
 
 </script>
