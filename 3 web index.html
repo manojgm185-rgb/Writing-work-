@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<title>Project Registration</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+    body{font-family:Arial;background:#f7f7f7;padding:15px;}
+    .box{background:#fff;padding:20px;border-radius:10px;margin-bottom:20px;
+         box-shadow:0 0 8px rgba(0,0,0,0.1);}
+    input,select,button,textarea{
+        width:100%;padding:12px;margin-top:8px;border-radius:8px;
+        border:1px solid #ccc;font-size:16px;
+    }
+    button{background:#2196F3;color:#fff;border:none;font-size:18px;}
+    .admin-panel{display:none;}
+    img{max-width:100%;}
+</style>
+</head>
+
+<body>
+
+<!---------------------- HEADER -------------------------->
+<h2 style="text-align:center;">Project Registration Portal</h2>
+<p style="text-align:center;">Complete Process • Fast Salary • Secure System</p>
+
+<!---------------------- PROJECT SELECTION -------------------------->
+<div class="box">
+    <h3>1️⃣ Project Plan Select करें</h3>
+
+    <label>Project Plan:</label>
+    <select id="plan">
+        <option value="750">Project Plan 1 — ₹750 Registration</option>
+        <option value="1199">Project Plan 2 — ₹1199 Registration</option>
+    </select>
+</div>
+
+
+<!---------------------- ADDRESS FORM -------------------------->
+<div class="box">
+    <h3>2️⃣ अपना Address Fill करें</h3>
+
+    <input type="text" id="name" placeholder="पूरा नाम">
+    <textarea id="address" placeholder="पूरा पता"></textarea>
+    <input type="text" id="mobile" placeholder="मोबाइल नंबर">
+</div>
+
+
+<!---------------------- PAYMENT BOX -------------------------->
+<div class="box">
+    <h3>3️⃣ Payment करें (UPI / किसी भी App से)</h3>
+
+    <p>नीचे दिए गए QR पर Payment करें:</p>
+
+    <!-- ADMIN द्वारा बदला जाने वाला QR -->
+    <img id="mainQR" src="YOUR_QR_IMAGE_URL_HERE" alt="QR Code">
+
+    <p><b>UPI ID:</b> manojgomladu143@fam</p>
+
+    <p>💬 Payment Successful होने के बाद:</p>
+    <ul>
+        <li>UTR Number डालें</li>
+        <li>Screenshot Upload करें</li>
+        <li>Submit पर क्लिक करें</li>
+    </ul>
+
+    <input type="text" id="utr" placeholder="UTR Number दर्ज करें">
+    <input type="file" id="ss">
+
+    <button onclick="paymentSuccess()">Submit Payment</button>
+</div>
+
+
+<!---------------------- SUCCESS MESSAGE -------------------------->
+<div class="box" id="successBox" style="display:none; background:#e7ffe7;">
+    <h3>✅ Payment Successful</h3>
+    <p>आपका भुगतान सफल हो चुका है।</p>
+    <p>कृपया 10 से 20 मिनट प्रतीक्षा कीजिए।</p>
+    <p>हमारी टीम WhatsApp नंबर <b>7976181104</b> पर आपसे संपर्क करेगी।</p>
+</div>
+
+
+<!---------------------- ADMIN LOGIN -------------------------->
+<div class="box">
+    <h3>🔐 Admin Login</h3>
+    <input type="password" id="adminPass" placeholder="Admin Password दर्ज करें">
+    <button onclick="adminLogin()">Login</button>
+</div>
+
+<!---------------------- ADMIN PANEL -------------------------->
+<div class="box admin-panel" id="adminPanel">
+    <h3>🛠 Admin Panel (QR बदलें)</h3>
+
+    <input type="text" id="newQR" placeholder="नया QR Image URL डालें">
+    <button onclick="changeQR()">Update QR Code</button>
+</div>
+
+
+<script>
+
+function paymentSuccess(){
+    document.getElementById("successBox").style.display="block";
+    window.scrollTo(0,document.body.scrollHeight);
+}
+
+
+function adminLogin(){
+    let pass = document.getElementById("adminPass").value;
+
+    if(pass === "admin123"){     // ← آپ چاہیں تو اپنا پاس ورڈ بدل سکتے ہیں
+        document.getElementById("adminPanel").style.display="block";
+        alert("Admin Login Successful");
+    } else {
+        alert("गलत Password");
+    }
+}
+
+function changeQR(){
+    let newQR = document.getElementById("newQR").value;
+
+    if(newQR.length < 5){
+        alert("सही QR URL डालें");
+        return;
+    }
+
+    document.getElementById("mainQR").src = newQR;
+    alert("QR Successfully Updated!");
+}
+
+</script>
+
+</body>
+</html>
